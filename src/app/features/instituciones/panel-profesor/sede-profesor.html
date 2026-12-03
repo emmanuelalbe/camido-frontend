@@ -1,0 +1,26 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+  @if (cargando()) {
+    <p class="copy">Cargando sede…</p>
+  } @else if (error()) {
+    <h1>Sede</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a [routerLink]="['/profesor/instituciones', institucionId()]">Volver al panel</a>
+    }
+  } @else if (sede(); as datos) {
+    <p class="eyebrow">Sede a cargo</p>
+    <h1>{{ datos.nombre }}</h1>
+    @if (datos.esPrincipal) {
+      <p class="copy">Sede principal</p>
+    }
+    <p class="copy">Estado {{ datos.estado }}</p>
+    <p class="copy">{{ datos.direccion || 'Sin dirección' }} · {{ datos.localidad || 'Sin localidad' }}</p>
+    <nav class="pie">
+      <a [routerLink]="['/profesor/instituciones', institucionId()]">Volver al panel</a>
+      <button type="button" (click)="salir()">Cerrar sesión</button>
+    </nav>
+  }
+</main>

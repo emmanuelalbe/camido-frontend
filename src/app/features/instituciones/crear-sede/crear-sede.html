@@ -1,0 +1,47 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+
+  @if (cargando()) {
+    <p class="copy">Preparando formulario…</p>
+  } @else if (error() && profesores().length === 0 && !errorSesion()) {
+    <h1>Nueva sede</h1>
+    <p class="error">{{ error() }}</p>
+    <a [routerLink]="['/instituciones', institucionId()]">Volver al panel</a>
+  } @else if (errorSesion()) {
+    <p class="error">{{ error() }}</p>
+    <a routerLink="/login">Iniciar sesión</a>
+  } @else {
+    <p class="eyebrow">Nueva sede</p>
+    <h1>Crear sede secundaria</h1>
+    <p class="copy">Indicá el nombre y el profesor responsable. Podés completar dirección y horarios después.</p>
+
+    <form [formGroup]="form" (ngSubmit)="enviar()" class="formulario">
+      <label>
+        Nombre de la sede
+        <input type="text" formControlName="nombre" maxlength="150" autocomplete="off" />
+      </label>
+
+      <label>
+        Profesor responsable
+        <select formControlName="profesorResponsableMembresiaId">
+          <option value="" disabled>Elegí un profesor</option>
+          @for (profesor of profesores(); track profesor.membresiaId) {
+            <option [value]="profesor.membresiaId">{{ profesor.nombreCompleto }}</option>
+          }
+        </select>
+      </label>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="enviando() || form.invalid">
+        {{ enviando() ? 'Creando…' : 'Crear sede' }}
+      </button>
+    </form>
+
+    <nav class="pie">
+      <a [routerLink]="['/instituciones', institucionId(), 'sedes']">Volver al listado</a>
+    </nav>
+  }
+</main>

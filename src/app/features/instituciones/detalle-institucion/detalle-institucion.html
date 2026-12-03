@@ -1,0 +1,108 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+
+  @if (cargando()) {
+    <p class="copy">Cargando panel institucional…</p>
+  } @else if (error()) {
+    <h1>Panel institucional</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
+    }
+  } @else if (dashboard(); as panel) {
+    <p class="eyebrow">Panel institucional</p>
+    <h1>{{ panel.nombre }}</h1>
+    <p class="codigo">Código {{ panel.codigo }}</p>
+
+    <section class="indicadores" aria-label="Indicadores institucionales">
+      <article>
+        <p class="valor">{{ panel.sedesActivas }}</p>
+        <p class="etiqueta">Sedes activas</p>
+      </article>
+      <article>
+        <p class="valor">{{ panel.profesoresActivos }}</p>
+        <p class="etiqueta">Profesores activos</p>
+      </article>
+      <article>
+        <p class="valor">{{ panel.alumnosActivos }}</p>
+        <p class="etiqueta">Alumnos activos</p>
+      </article>
+    </section>
+
+    <section class="bloque" aria-label="Solicitudes de profesores">
+      <h2>Solicitudes de profesores</h2>
+      @if (solicitudes().length === 0) {
+        <p class="copy">No hay solicitudes pendientes.</p>
+      } @else {
+        <ul class="solicitudes">
+          @for (solicitud of solicitudes(); track solicitud.id) {
+            <li>
+              <p class="acceso-titulo">{{ solicitud.solicitanteNombre }}</p>
+              <p class="copy">
+                Categoría declarada: {{ solicitud.categoriaNombre || 'Sin categoría' }}
+                · {{ solicitud.estado }}
+              </p>
+              @if (confirmacion()?.id === solicitud.id) {
+                <p class="copy">
+                  {{ confirmacion()?.accion === 'aprobar' ? '¿Aprobar a este profesor?' : '¿Rechazar esta solicitud?' }}
+                  Aprobar no lo asigna a una sede.
+                </p>
+                <button type="button" (click)="confirmar()" [disabled]="resolviendo()">
+                  {{ resolviendo() ? 'Guardando…' : 'Confirmar' }}
+                </button>
+                <button type="button" class="secundario" (click)="cancelarConfirmacion()" [disabled]="resolviendo()">
+                  Cancelar
+                </button>
+              } @else {
+                <button type="button" (click)="pedirConfirmacion(solicitud.id, 'aprobar')">Aprobar</button>
+                <button type="button" class="secundario" (click)="pedirConfirmacion(solicitud.id, 'rechazar')">
+                  Rechazar
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @if (mensajeSolicitudes()) {
+        <p class="copy">{{ mensajeSolicitudes() }}</p>
+      }
+    </section>
+
+    <section class="accesos" aria-label="Accesos principales">
+      <a
+        class="acceso activo"
+        [routerLink]="['/instituciones', panel.id, 'sedes', panel.sedePrincipal.id]"
+      >
+        <span class="acceso-titulo">{{ panel.sedePrincipal.nombre }}</span>
+        <span class="acceso-copy">Abrir la sede principal de la institución</span>
+      </a>
+
+      <a class="acceso activo" [routerLink]="['/instituciones', panel.id, 'sedes']">
+        <span class="acceso-titulo">Sedes institucionales</span>
+        <span class="acceso-copy">Consultá y administrá todas las sedes</span>
+      </a>
+
+      <div class="acceso futuro">
+        <span class="acceso-titulo">Directorio de profesores</span>
+        <span class="acceso-copy">Disponible en un módulo posterior</span>
+      </div>
+
+      <div class="acceso futuro">
+        <span class="acceso-titulo">Directorio de alumnos</span>
+        <span class="acceso-copy">Disponible en un módulo posterior</span>
+      </div>
+    </section>
+
+    <nav class="pie">
+      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
+      <a routerLink="/instituciones/nueva">Crear otra institución</a>
+      <a routerLink="/profesor/solicitar">Solicitar ser profesor</a>
+      @if (puedeVerPanelProfesor()) {
+        <a [routerLink]="['/profesor/instituciones', panel.id]">Panel de profesor</a>
+      }
+      <button type="button" (click)="salir()">Cerrar sesión</button>
+    </nav>
+  }
+</main>

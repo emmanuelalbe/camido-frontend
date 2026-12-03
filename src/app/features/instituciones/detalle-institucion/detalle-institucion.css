@@ -1,0 +1,184 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.brand {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  color: var(--ink);
+}
+
+.codigo,
+.copy {
+  margin: 0;
+  color: var(--muted);
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.indicadores article {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem 0.85rem;
+  border: 1px solid #c5d0dc;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.valor {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  color: var(--ink);
+}
+
+.etiqueta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.bloque,
+.accesos,
+.solicitudes {
+  display: grid;
+  gap: 0.75rem;
+}
+
+h2 {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.35rem;
+}
+
+.solicitudes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.solicitudes li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.75rem;
+  align-items: center;
+  padding: 0.85rem;
+  border: 1px solid #c5d0dc;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+button,
+.secundario {
+  min-height: 2.5rem;
+  padding: 0 0.9rem;
+  border-radius: 0.4rem;
+  font: 600 0.95rem 'IBM Plex Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+
+.secundario {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, #c5d0dc);
+}
+
+.acceso {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem 0.95rem;
+  border-radius: 0.45rem;
+  border: 1px solid #c5d0dc;
+  text-decoration: none;
+}
+
+.acceso.activo {
+  background: color-mix(in srgb, var(--accent) 10%, #fff);
+  border-color: color-mix(in srgb, var(--accent) 35%, #c5d0dc);
+}
+
+.acceso.futuro {
+  background: rgba(255, 255, 255, 0.45);
+  opacity: 0.85;
+}
+
+.acceso-titulo {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.acceso-copy {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.pie button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 600 1rem 'IBM Plex Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  color: #9f1239;
+}
+
+a {
+  color: var(--accent);
+  font-weight: 600;
+  justify-self: start;
+}
+
+@media (max-width: 640px) {
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+}

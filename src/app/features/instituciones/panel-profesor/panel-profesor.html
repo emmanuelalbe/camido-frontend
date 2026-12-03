@@ -1,0 +1,45 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+  @if (cargando()) {
+    <p class="copy">Cargando panel de profesor…</p>
+  } @else if (error()) {
+    <h1>Panel de profesor</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
+    }
+  } @else if (panel(); as datos) {
+    <p class="eyebrow">Panel de profesor</p>
+    <h1>{{ datos.institucionNombre }}</h1>
+    <p class="codigo">Código {{ datos.institucionCodigo }}</p>
+    <p class="copy">{{ datos.nombre }} {{ datos.apellido }} · {{ datos.email }}</p>
+    <p class="copy">
+      Categoría declarada:
+      {{ datos.categoriaDeclarada ? datos.categoriaDeclarada.nombre : 'sin declarar' }}.
+      No es un reconocimiento oficial de la institución.
+    </p>
+    <p class="copy">Sedes a cargo: {{ datos.sedesACargo }}</p>
+    @if (datos.sedes.length === 0) {
+      <p class="copy">Actualmente no tenés sedes asignadas como profesor responsable en esta institución.</p>
+    } @else {
+      <ul class="lista">
+        @for (sede of datos.sedes; track sede.id) {
+          <li>
+            <a [routerLink]="['/profesor/instituciones', datos.institucionId, 'sedes', sede.id]">
+              {{ sede.nombre }}
+              @if (sede.esPrincipal) {
+                <span class="codigo">Principal</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+    <nav class="pie">
+      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
+      <button type="button" (click)="salir()">Cerrar sesión</button>
+    </nav>
+  }
+</main>

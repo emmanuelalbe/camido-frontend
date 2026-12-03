@@ -4,5 +4,55 @@
     <h1>Hola, {{ usuario.nombre }}</h1>
     <p class="copy">Sesión iniciada como {{ usuario.email }}.</p>
   }
+
+  @if (cargando()) {
+    <p class="copy">Buscando tus instituciones…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+    <button type="button" class="accion" (click)="reintentar()">Reintentar</button>
+  } @else {
+    @if (institucionesOrganizadas().length > 1 || (permanecer() && institucionesOrganizadas().length === 1)) {
+      <h2>Instituciones que organizás</h2>
+      <p class="copy">
+        {{
+          institucionesOrganizadas().length > 1
+            ? 'Elegí la institución que querés administrar.'
+            : 'Podés entrar a tu institución o sumar otra.'
+        }}
+      </p>
+      <ul class="lista">
+        @for (institucion of institucionesOrganizadas(); track institucion.id) {
+          <li>
+            <button type="button" class="accion" (click)="abrirInstitucion(institucion.id)">
+              {{ institucion.nombre }}
+              <span class="codigo">{{ institucion.codigo }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (mostrarProfesor()) {
+      <h2>Instituciones donde sos profesor</h2>
+      <ul class="lista">
+        @for (institucion of institucionesProfesor(); track institucion.id) {
+          <li>
+            <button type="button" class="accion" (click)="abrirProfesor(institucion.id)">
+              {{ institucion.nombre }}
+              <span class="codigo">Panel de profesor</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+
+    @if (institucionesOrganizadas().length === 0 && institucionesProfesor().length === 0) {
+      <a class="accion" routerLink="/instituciones/nueva">Crear institución</a>
+    } @else {
+      <a class="secundario" routerLink="/instituciones/nueva">Crear otra institución</a>
+    }
+    <a class="secundario" routerLink="/profesor/solicitar">Solicitar ser profesor</a>
+  }
+
   <button type="button" (click)="salir()">Cerrar sesión</button>
 </main>

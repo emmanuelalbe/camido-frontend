@@ -1,0 +1,48 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+
+  @if (cargando()) {
+    <p class="copy">Cargando sedes…</p>
+  } @else if (error()) {
+    <h1>Sedes institucionales</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a [routerLink]="['/instituciones', institucionId()]">Volver al panel</a>
+    }
+  } @else {
+    <p class="eyebrow">Sedes institucionales</p>
+    <h1>Todas las sedes</h1>
+    <p class="copy">Consultá cada sede y administrá su información.</p>
+
+    @if (sedes().length === 0) {
+      <p class="copy">Todavía no hay sedes registradas en esta institución.</p>
+    } @else {
+      <section class="lista" aria-label="Listado de sedes">
+        @for (sede of sedes(); track sede.id) {
+          <a
+            class="item"
+            [routerLink]="['/instituciones', institucionId(), 'sedes', sede.id]"
+          >
+            <span class="item-titulo">
+              {{ sede.nombre }}
+              @if (sede.esPrincipal) {
+                <span class="badge">Principal</span>
+              }
+            </span>
+            <span class="item-copy">Estado: {{ sede.estado }} · {{ sede.profesorResponsableNombre }}</span>
+            @if (sede.ubicacionResumen) {
+              <span class="item-copy">{{ sede.ubicacionResumen }}</span>
+            }
+          </a>
+        }
+      </section>
+    }
+
+    <nav class="pie">
+      <a [routerLink]="['/instituciones', institucionId()]">Volver al panel</a>
+      <a [routerLink]="['/instituciones', institucionId(), 'sedes', 'nueva']">Crear sede</a>
+    </nav>
+  }
+</main>

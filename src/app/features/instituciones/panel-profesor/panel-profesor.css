@@ -1,0 +1,73 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  max-width: 40rem;
+  margin-inline: auto;
+}
+
+.brand {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  color: var(--ink);
+}
+
+h1,
+.copy,
+.codigo,
+.eyebrow {
+  margin: 0;
+}
+
+h1 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+}
+
+.eyebrow,
+.copy,
+.codigo {
+  color: var(--muted);
+}
+
+.lista {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+a,
+.pie button {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.pie button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font: 600 1rem 'IBM Plex Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  color: #9f1239;
+}

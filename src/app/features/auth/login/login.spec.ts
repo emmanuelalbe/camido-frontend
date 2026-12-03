@@ -112,6 +112,8 @@ describe('Login y sesión', () => {
       emailVerificado: true,
     });
     const bienvenida = await pending;
+    http.expectOne(`${environment.apiBaseUrl}/instituciones/mias`).flush([]);
+    http.expectOne(`${environment.apiBaseUrl}/instituciones/como-profesor`).flush([]);
     harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain('Ana');
 

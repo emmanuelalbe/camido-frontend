@@ -1,0 +1,73 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+  <h1>Solicitar ser profesor</h1>
+  <p class="copy">
+    Buscá la institución por nombre o código. La solicitud no otorga permisos hasta que un organizador la apruebe.
+  </p>
+
+  <form (submit)="$event.preventDefault(); buscar()">
+    <label>
+      Nombre o código
+      <input
+        type="search"
+        [value]="texto()"
+        (input)="actualizarTexto($event)"
+        maxlength="150"
+      />
+    </label>
+    <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
+  </form>
+
+  @if (resultados().length > 0) {
+    <ul class="lista">
+      @for (institucion of resultados(); track institucion.id) {
+        <li>
+          <button type="button" class="accion" (click)="elegir(institucion)">
+            {{ institucion.nombre }}
+            <span class="codigo">{{ institucion.codigo }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (elegida(); as institucion) {
+    <section class="bloque" aria-label="Institución elegida">
+      <h2>{{ institucion.nombre }}</h2>
+      <p class="copy">Código {{ institucion.codigo }}</p>
+      @if (solicitud()?.estado) {
+        <p class="copy">{{ etiquetaEstado(solicitud()!.estado) }}</p>
+        @if (solicitud()?.categoriaNombre) {
+          <p class="copy">Categoría declarada: {{ solicitud()?.categoriaNombre }}</p>
+        }
+      }
+      @if (solicitud()?.estado !== 'PENDIENTE' && solicitud()?.estado !== 'APROBADA') {
+        <label>
+          Tu categoría o cinturón actual
+          <select [value]="categoriaId()" (change)="elegirCategoria($event)">
+            <option value="">Seleccioná una categoría</option>
+            @for (categoria of categorias(); track categoria.id) {
+              <option [value]="categoria.id">{{ categoria.nombre }}</option>
+            }
+          </select>
+        </label>
+        <p class="copy">La categoría declarada no es un reconocimiento académico.</p>
+        @if (pedirCategoria() && !categoriaId()) {
+          <p class="error">Elegí una categoría para enviar la solicitud.</p>
+        }
+        <button type="button" class="accion" (click)="solicitar()" [disabled]="enviando()">
+          {{ enviando() ? 'Enviando…' : 'Solicitar incorporación' }}
+        </button>
+      }
+    </section>
+  }
+
+  @if (mensaje()) {
+    <p class="error">{{ mensaje() }}</p>
+  }
+  @if (errorSesion()) {
+    <a routerLink="/login">Iniciar sesión</a>
+  }
+
+  <a routerLink="/bienvenida">Volver</a>
+</main>

@@ -1,0 +1,42 @@
+<main class="shell">
+  <p class="brand">Cami-Do</p>
+  <h1>Crear institución</h1>
+  <p class="copy">
+    Quedás como organizador y profesor. Se genera automáticamente la Sede Principal a tu cargo.
+  </p>
+
+  <form [formGroup]="form" (ngSubmit)="enviar()" novalidate>
+    <label>
+      Nombre de la institución
+      <input type="text" formControlName="nombre" autocomplete="organization" maxlength="150" />
+    </label>
+    @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
+      <p class="error">Ingresá un nombre de hasta 150 caracteres.</p>
+    }
+
+    @if (pedirCategoria()) {
+      <label>
+        Tu categoría o cinturón actual
+        <select formControlName="categoriaId">
+          <option value="">Seleccioná una categoría</option>
+          @for (categoria of categorias(); track categoria.id) {
+            <option [value]="categoria.id">{{ categoria.nombre }}</option>
+          }
+        </select>
+      </label>
+      @if (form.controls.categoriaId.touched && !form.controls.categoriaId.value) {
+        <p class="error">La categoría es obligatoria para continuar.</p>
+      }
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    <button type="submit" [disabled]="enviando() || cargandoCatalogo()">
+      {{ enviando() ? 'Creando…' : 'Crear institución' }}
+    </button>
+  </form>
+
+  <a routerLink="/bienvenida">Volver</a>
+</main>
