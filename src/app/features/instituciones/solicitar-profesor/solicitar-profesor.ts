@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CabeceraSesion } from '../../auth/cabecera-sesion/cabecera-sesion';
 import { CategoriaCatalogo } from '../../auth/registro/registro.service';
 import {
   InstitucionBusqueda,
@@ -10,7 +11,7 @@ import {
 
 @Component({
   selector: 'app-solicitar-profesor',
-  imports: [RouterLink],
+  imports: [RouterLink, CabeceraSesion],
   templateUrl: './solicitar-profesor.html',
   styleUrl: './solicitar-profesor.css',
 })

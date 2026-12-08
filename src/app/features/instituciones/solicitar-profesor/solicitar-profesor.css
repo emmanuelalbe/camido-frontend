@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 .shell {
@@ -15,25 +18,18 @@
 
 .brand {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.2rem, 6vw, 3rem);
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
+  font-weight: 700;
+  color: #fff;
 }
 
 h1,
 h2,
 .copy {
   margin: 0;
-}
-
-h1,
-h2 {
-  font-family: 'Newsreader', Georgia, serif;
-  color: var(--ink);
-}
-
-.copy {
-  color: var(--muted);
+  font-family: inherit;
+  color: #fff;
 }
 
 form,
@@ -52,32 +48,29 @@ form,
 label {
   display: grid;
   gap: 0.35rem;
+  color: #fff;
 }
 
 input,
 select,
 button {
-  min-height: 2.75rem;
-  font: 600 1rem 'IBM Plex Sans', system-ui, sans-serif;
+  min-height: 2.85rem;
+  font: 700 1rem Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 input,
 select {
   padding: 0 0.75rem;
-  border: 1px solid #c5d0dc;
-  border-radius: 0.4rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.45rem;
   background: #fff;
+  color: #111;
+  font-weight: 400;
 }
 
 button,
 .accion {
   justify-self: start;
-  padding: 0 1rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
 }
 
 .codigo {
@@ -88,11 +81,13 @@ button,
 
 .error {
   margin: 0;
-  color: #9f1239;
+  color: #ff8aa0;
 }
 
 a {
-  color: var(--accent);
-  font-weight: 600;
+  color: #fff;
+  font-weight: 400;
   justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

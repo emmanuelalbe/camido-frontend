@@ -66,6 +66,11 @@ describe('Panel de profesor', () => {
     expect(texto).toContain('Sede Norte');
     expect(texto).toContain('Sedes a cargo: 2');
     expect(texto).toContain('Cerrar sesión');
+    expect(fixture.nativeElement.querySelector('a[href="/profesor/instituciones"]')).toBeTruthy();
+    const cierres = Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>).filter(
+      (boton) => boton.textContent?.includes('Cerrar sesión'),
+    );
+    expect(cierres).toHaveLength(1);
     http.verify();
   });
 

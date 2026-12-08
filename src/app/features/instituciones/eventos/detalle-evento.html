@@ -1,0 +1,71 @@
+<app-cabecera-sesion />
+<main class="shell">
+  @if (cargando()) {
+    <p class="copy">Cargando examen…</p>
+  } @else if (error()) {
+    <h1>Examen</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a class="btn-borde" [routerLink]="['/instituciones', institucionId(), 'eventos']">Volver</a>
+    }
+  } @else if (evento(); as examen) {
+    <a class="volver" [routerLink]="['/instituciones', institucionId(), 'eventos']">Volver</a>
+    <header>
+      <p class="institucion">{{ examen.institucionNombre }}</p>
+      <h1>{{ examen.nombre }}</h1>
+      <p class="insignias">
+        <span class="estado" [class.pendiente]="examen.estado === 'BORRADOR'">
+          {{ examen.estado === 'PUBLICADO' ? 'Publicado' : 'Borrador' }}
+        </span>
+      </p>
+    </header>
+
+    <section class="tarjeta resumen">
+      <p>{{ fecha(examen.fecha) }} · {{ hora(examen.horaInicio) }}</p>
+      <p>{{ examen.lugar }}</p>
+      <p>{{ examen.direccion }}</p>
+      @if (examen.informacion) {
+        <p class="copy">{{ examen.informacion }}</p>
+      }
+    </section>
+
+    <section class="tarjeta">
+      <h2>Horarios</h2>
+      @if (examen.modoHorario === 'GENERAL') {
+        <p>Horario general: {{ hora(examen.horaInicio) }}</p>
+      } @else {
+        @for (turno of examen.turnos; track turno.hora) {
+          <p class="turno">{{ hora(turno.hora) }} · {{ turno.categorias.join(', ') }}</p>
+        }
+      }
+    </section>
+
+    <section class="tarjeta">
+      <h2>Categorías habilitadas</h2>
+      <p>{{ examen.categoriaMinima }} a {{ examen.categoriaMaxima }}</p>
+      <p class="copy">{{ examen.categoriasHabilitadas.join(', ') }}</p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Edad e inscripción</h2>
+      <p>{{ edad(examen) }}</p>
+      <p>
+        Inscripción:
+        {{ examen.inscripcionAbre || 'desde la publicación' }}
+        hasta
+        {{ examen.inscripcionCierra || 'el inicio del examen' }}
+      </p>
+    </section>
+
+    @if (examen.estado === 'BORRADOR') {
+      <button type="button" class="btn-principal" (click)="publicar()" [disabled]="publicando()">
+        {{ publicando() ? 'Publicando…' : 'Publicar examen' }}
+      </button>
+    }
+    @if (mensaje()) {
+      <p class="mensaje">{{ mensaje() }}</p>
+    }
+  }
+</main>

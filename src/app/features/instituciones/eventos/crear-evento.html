@@ -1,0 +1,167 @@
+<app-cabecera-sesion />
+<main class="shell">
+  <a class="volver" [routerLink]="['/instituciones', institucionId(), 'eventos']">Volver</a>
+  <header>
+    <p class="institucion">Eventos</p>
+    <h1>Crear examen</h1>
+  </header>
+
+  @if (!revisando()) {
+    <div class="secciones">
+      <section class="tarjeta seccion">
+        <h2>Información general</h2>
+        <label>
+          Nombre
+          <input type="text" [value]="nombre()" (input)="nombre.set($any($event.target).value)" maxlength="150" />
+        </label>
+        <label>
+          Información complementaria
+          <textarea [value]="informacion()" (input)="informacion.set($any($event.target).value)" maxlength="1000"></textarea>
+        </label>
+      </section>
+
+      <section class="tarjeta seccion">
+        <h2>Fecha, hora y lugar</h2>
+        <label>
+          Fecha
+          <input type="date" [value]="fecha()" (input)="fecha.set($any($event.target).value)" />
+        </label>
+        <label>
+          Hora de inicio
+          <input type="time" [value]="horaInicio()" (input)="horaInicio.set($any($event.target).value)" />
+        </label>
+        <label>
+          Dónde se realiza
+          <select [value]="usarSede() ? 'sede' : 'externo'" (change)="usarSede.set($any($event.target).value === 'sede')">
+            <option value="sede">Sede de la institución</option>
+            <option value="externo">Lugar externo</option>
+          </select>
+        </label>
+        @if (usarSede()) {
+          <label>
+            Sede
+            <select [value]="sedeId()" (change)="sedeId.set($any($event.target).value)">
+              <option value="">Elegí una sede</option>
+              @for (sede of sedes(); track sede.id) {
+                <option [value]="sede.id">{{ sede.nombre }}</option>
+              }
+            </select>
+          </label>
+        } @else {
+          <label>
+            Lugar
+            <input type="text" [value]="lugarNombre()" (input)="lugarNombre.set($any($event.target).value)" maxlength="150" />
+          </label>
+        }
+        <label>
+          Dirección
+          <input type="text" [value]="direccion()" (input)="direccion.set($any($event.target).value)" maxlength="300" />
+        </label>
+      </section>
+
+      <section class="tarjeta seccion">
+        <h2>Categorías habilitadas</h2>
+        <label>
+          Categoría mínima
+          <select [value]="categoriaMinimaId()" (change)="categoriaMinimaId.set($any($event.target).value)">
+            <option value="">Elegí una categoría</option>
+            @for (categoria of categorias(); track categoria.id) {
+              <option [value]="categoria.id">{{ categoria.nombre }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          Categoría máxima
+          <select [value]="categoriaMaximaId()" (change)="categoriaMaximaId.set($any($event.target).value)">
+            <option value="">Elegí una categoría</option>
+            @for (categoria of categorias(); track categoria.id) {
+              <option [value]="categoria.id">{{ categoria.nombre }}</option>
+            }
+          </select>
+        </label>
+        @if (rango().length > 0) {
+          <p class="copy">Quedan habilitadas {{ rango().length }} categorías, de {{ rango()[0].nombre }} a {{ rango()[rango().length - 1].nombre }}.</p>
+        }
+      </section>
+
+      <section class="tarjeta seccion">
+        <h2>Restricciones de edad</h2>
+        <p class="copy">Opcionales. La edad se considera a la fecha del examen.</p>
+        <label>
+          Edad mínima
+          <input type="number" min="0" [value]="edadMinima()" (input)="edadMinima.set($any($event.target).value)" />
+        </label>
+        <label>
+          Edad máxima
+          <input type="number" min="0" [value]="edadMaxima()" (input)="edadMaxima.set($any($event.target).value)" />
+        </label>
+      </section>
+
+      <section class="tarjeta seccion">
+        <h2>Inscripción</h2>
+        <p class="copy">Si las dejás vacías, se entiende desde la publicación hasta el inicio del examen.</p>
+        <label>
+          Apertura
+          <input type="datetime-local" [value]="inscripcionAbre()" (input)="inscripcionAbre.set($any($event.target).value)" />
+        </label>
+        <label>
+          Cierre
+          <input type="datetime-local" [value]="inscripcionCierra()" (input)="inscripcionCierra.set($any($event.target).value)" />
+        </label>
+      </section>
+
+      <section class="tarjeta seccion">
+        <h2>Horarios</h2>
+        <label>
+          Modalidad
+          <select [value]="modoHorario()" (change)="modoHorario.set($any($event.target).value)">
+            <option value="GENERAL">Horario general</option>
+            <option value="POR_CATEGORIA">Turnos por categoría</option>
+          </select>
+        </label>
+        @if (modoHorario() === 'GENERAL') {
+          <p class="copy">Todos los participantes usan la hora de inicio del examen.</p>
+        } @else if (rango().length === 0) {
+          <p class="copy">Primero elegí el rango de categorías.</p>
+        } @else {
+          @for (categoria of rango(); track categoria.id) {
+            <label>
+              {{ categoria.nombre }}
+              <input type="time" [value]="horas()[categoria.id] || ''" (input)="actualizarHora(categoria.id, $event)" />
+            </label>
+          }
+        }
+      </section>
+    </div>
+    <div class="acciones">
+      <button type="button" class="btn-principal" (click)="revisar()">Revisar examen</button>
+    </div>
+  } @else {
+    <section class="tarjeta resumen" aria-label="Resumen del examen">
+      <h2>Resumen</h2>
+      <p><strong>{{ nombre() }}</strong></p>
+      <p>{{ fecha() }} · {{ horaInicio() }}</p>
+      <p>{{ lugarResumen() }} · {{ direccion() }}</p>
+      <p>Categorías: {{ nombreCategoria(categoriaMinimaId()) }} a {{ nombreCategoria(categoriaMaximaId()) }}</p>
+      <p>{{ edadResumen() }}</p>
+      <p>
+        Inscripción:
+        {{ inscripcionAbre() || 'desde la publicación' }}
+        hasta
+        {{ inscripcionCierra() || 'el inicio del examen' }}
+      </p>
+      <p>{{ modoHorario() === 'GENERAL' ? 'Horario general' : 'Turnos por categoría' }}</p>
+      @if (informacion().trim()) {
+        <p class="copy">{{ informacion() }}</p>
+      }
+    </section>
+    <div class="acciones">
+      <button type="button" class="btn-borde" (click)="guardar(false)" [disabled]="enviando()">Guardar borrador</button>
+      <button type="button" class="btn-principal" (click)="guardar(true)" [disabled]="enviando()">Publicar examen</button>
+      <button type="button" class="btn-ghost" (click)="volverAlFormulario()" [disabled]="enviando()">Volver al formulario</button>
+    </div>
+  }
+  @if (mensaje()) {
+    <p class="error">{{ mensaje() }}</p>
+  }
+</main>

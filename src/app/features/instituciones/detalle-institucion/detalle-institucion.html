@@ -1,5 +1,5 @@
+<app-cabecera-sesion />
 <main class="shell">
-  <p class="brand">Cami-Do</p>
 
   @if (cargando()) {
     <p class="copy">Cargando panel institucional…</p>
@@ -9,12 +9,13 @@
     @if (errorSesion()) {
       <a routerLink="/login">Iniciar sesión</a>
     } @else {
-      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
+      <a routerLink="/organizador/instituciones">Volver</a>
     }
   } @else if (dashboard(); as panel) {
     <p class="eyebrow">Panel institucional</p>
     <h1>{{ panel.nombre }}</h1>
     <p class="codigo">Código {{ panel.codigo }}</p>
+    <app-avisos-internos [avisos]="avisos()" />
 
     <section class="indicadores" aria-label="Indicadores institucionales">
       <article>
@@ -84,6 +85,11 @@
         <span class="acceso-copy">Consultá y administrá todas las sedes</span>
       </a>
 
+      <a class="acceso activo" [routerLink]="['/instituciones', panel.id, 'eventos']">
+        <span class="acceso-titulo">Eventos</span>
+        <span class="acceso-copy">Creá y consultá exámenes de la institución</span>
+      </a>
+
       <div class="acceso futuro">
         <span class="acceso-titulo">Directorio de profesores</span>
         <span class="acceso-copy">Disponible en un módulo posterior</span>
@@ -96,13 +102,10 @@
     </section>
 
     <nav class="pie">
-      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
-      <a routerLink="/instituciones/nueva">Crear otra institución</a>
-      <a routerLink="/profesor/solicitar">Solicitar ser profesor</a>
+      <a routerLink="/organizador/instituciones">Volver</a>
       @if (puedeVerPanelProfesor()) {
         <a [routerLink]="['/profesor/instituciones', panel.id]">Panel de profesor</a>
       }
-      <button type="button" (click)="salir()">Cerrar sesión</button>
     </nav>
   }
 </main>

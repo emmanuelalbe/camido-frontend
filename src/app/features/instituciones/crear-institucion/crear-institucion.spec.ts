@@ -22,6 +22,7 @@ describe('CrearInstitucion', () => {
     http.expectOne('/api/auth/csrf').flush('');
     http.expectOne('/api/categorias').flush([{ id: 'c1', codigo: 'BLANCO', nombre: 'Blanco', orden: 1 }]);
     fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('a[href="/organizador/instituciones"]')).toBeTruthy();
 
     const componente = fixture.componentInstance as CrearInstitucion;
     componente['enviar']();

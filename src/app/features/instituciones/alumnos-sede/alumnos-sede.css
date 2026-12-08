@@ -1,0 +1,106 @@
+.filtros {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.encabezado-tabla {
+  display: none;
+}
+
+.grilla-alumnos {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.fila-alumno,
+.panel-alumno,
+.lista {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.fila-alumno,
+.lista li {
+  margin: 0;
+  padding: 1rem;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.celda {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+.rotulo {
+  color: var(--secundario);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.panel-alumno {
+  padding: 0.9rem;
+  background: var(--superficie);
+  border-radius: 12px;
+}
+
+@media (min-width: 40rem) {
+  .filtros {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+@media (min-width: 52rem) {
+  .encabezado-tabla,
+  .fila-alumno {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.6fr) auto;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .encabezado-tabla {
+    padding: 0 1rem;
+    color: var(--secundario);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .fila-alumno {
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+  }
+
+  .fila-alumno:hover {
+    background: var(--superficie);
+  }
+
+  .rotulo {
+    display: none;
+  }
+
+  .panel-alumno {
+    grid-column: 1 / -1;
+  }
+}

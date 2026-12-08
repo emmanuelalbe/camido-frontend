@@ -1,5 +1,5 @@
+<app-cabecera-sesion />
 <main class="shell">
-  <p class="brand">Cami-Do</p>
   @if (cargando()) {
     <p class="copy">Cargando panel de profesor…</p>
   } @else if (error()) {
@@ -8,7 +8,7 @@
     @if (errorSesion()) {
       <a routerLink="/login">Iniciar sesión</a>
     } @else {
-      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
+      <a routerLink="/profesor/instituciones">Volver</a>
     }
   } @else if (panel(); as datos) {
     <p class="eyebrow">Panel de profesor</p>
@@ -38,8 +38,7 @@
       </ul>
     }
     <nav class="pie">
-      <a routerLink="/bienvenida" [state]="{ permanecer: true }">Volver</a>
-      <button type="button" (click)="salir()">Cerrar sesión</button>
+      <a routerLink="/profesor/instituciones">Volver</a>
     </nav>
   }
 </main>

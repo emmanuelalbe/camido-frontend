@@ -1,0 +1,31 @@
+.avisos {
+  display: grid;
+  gap: 0.5rem;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
+}
+
+h2,
+p,
+li {
+  margin: 0;
+}
+
+h2 {
+  font-family: inherit;
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  color: #fff;
+}

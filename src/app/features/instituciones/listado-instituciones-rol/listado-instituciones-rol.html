@@ -1,0 +1,39 @@
+<app-cabecera-sesion />
+<main class="shell">
+  <h1>{{ modo() === 'organizador' ? 'Instituciones que organizo' : 'Instituciones donde soy profesor' }}</h1>
+
+  @if (cargando()) {
+    <p class="copy">Buscando tus instituciones…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+    <button type="button" class="accion" (click)="cargar()">Reintentar</button>
+  } @else if (lista().length === 0) {
+    <p class="copy">
+      {{
+        modo() === 'organizador'
+          ? 'Todavía no organizás ninguna institución.'
+          : 'Todavía no sos profesor en ninguna institución.'
+      }}
+    </p>
+    @if (modo() === 'organizador') {
+      <a class="accion" routerLink="/instituciones/nueva">Crear institución</a>
+    }
+  } @else {
+    <p class="copy">Elegí la institución.</p>
+    <ul class="lista">
+      @for (institucion of lista(); track institucion.id) {
+        <li>
+          <button type="button" class="accion" (click)="abrir(institucion.id)">
+            {{ institucion.nombre }}
+            <span class="codigo">{{ institucion.codigo }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (modo() === 'organizador') {
+      <a class="secundario" routerLink="/instituciones/nueva">Crear otra institución</a>
+    }
+  }
+
+  <a routerLink="/bienvenida">Volver</a>
+</main>

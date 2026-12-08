@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 .shell {
@@ -15,22 +18,24 @@
 
 .brand {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.4rem, 7vw, 3.4rem);
-  letter-spacing: -0.045em;
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #fff;
 }
 
 h1 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 400;
+  color: #fff;
 }
 
 .copy {
   margin: 0;
-  color: var(--muted);
+  color: #fff;
 }
 
 form {
@@ -41,29 +46,29 @@ form {
 label {
   display: grid;
   gap: 0.35rem;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  color: var(--muted);
+  font-family: inherit;
+  color: #fff;
 }
 
 input,
 select {
-  min-height: 2.75rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid #c5d0dc;
-  border-radius: 0.4rem;
+  min-height: 2.85rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.45rem;
   font: inherit;
-  color: var(--ink);
+  color: #111;
   background: #fff;
 }
 
+input:focus,
+select:focus {
+  outline: 2px solid #d4ff24;
+  outline-offset: 1px;
+}
+
 button {
-  min-height: 2.75rem;
-  border: 0;
-  border-radius: 0.4rem;
-  background: var(--accent);
-  color: #fff;
-  font: 600 1rem 'IBM Plex Sans', system-ui, sans-serif;
-  cursor: pointer;
+  justify-self: start;
 }
 
 button:disabled {
@@ -73,11 +78,12 @@ button:disabled {
 
 .error {
   margin: 0;
-  color: #9f1239;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: #ff8aa0;
 }
 
 a {
-  color: var(--accent);
-  font-weight: 600;
+  color: #fff;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

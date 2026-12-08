@@ -29,6 +29,75 @@ export interface SedeResumenDashboard {
   esPrincipal: boolean;
 }
 
+export interface SedeIngreso {
+  id: string;
+  nombre: string;
+  esPrincipal: boolean;
+  localidad: string | null;
+}
+
+export interface MiSolicitudAlumno {
+  solicitudId: string | null;
+  estado: 'PENDIENTE' | 'APROBADA' | 'RECHAZADA' | null;
+  sedeId: string | null;
+  sedeNombre: string | null;
+  categoriaDeclarada: string | null;
+}
+
+export interface SolicitudAlumnoItem {
+  id: string;
+  solicitanteNombre: string;
+  sedeId: string;
+  sedeNombre: string;
+  categoriaDeclarada: string | null;
+  estado: 'PENDIENTE' | 'APROBADA' | 'RECHAZADA';
+  fechaSolicitud: string | null;
+}
+
+export interface AlumnoIncorporado {
+  membresiaId: string;
+  nombreCompleto: string;
+  categoriaDeclarada: string | null;
+  categoriaInstitucional: string | null;
+  categoriaReconocida: boolean;
+}
+
+export interface CategoriaInstitucionalActual {
+  membresiaId: string;
+  categoriaId: string;
+  categoriaNombre: string;
+  alumnoNombre: string;
+  sedeNombre: string;
+  institucionNombre: string;
+}
+
+export interface CategoriaHistorialItem {
+  id: string;
+  categoriaAnterior: string;
+  categoriaNueva: string;
+  organizadorNombre: string;
+  observacion: string | null;
+  cambiadoEn: string | null;
+}
+
+export interface AvisoInterno {
+  id: string;
+  institucionId: string;
+  institucionNombre: string;
+  alumnoNombre: string;
+  sedeNombre: string;
+  categoriaAnterior: string;
+  categoriaNueva: string;
+  fecha: string | null;
+}
+
+export interface CategoriaPendiente {
+  membresiaId: string;
+  nombreCompleto: string;
+  sedeNombre: string;
+  categoriaDeclarada: string | null;
+}
+
 export interface InstitucionBusqueda {
   id: string;
   nombre: string;
@@ -343,6 +412,102 @@ export class InstitucionService {
       `${environment.apiBaseUrl}/instituciones/${institucionId}/solicitudes-profesor/${solicitudId}/rechazar`,
       {},
     );
+  }
+
+  sedesParaIngreso(institucionId: string): Observable<SedeIngreso[]> {
+    return this.http.get<SedeIngreso[]>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes-para-ingreso`,
+    );
+  }
+
+  solicitarAlumno(institucionId: string, sedeId: string): Observable<MiSolicitudAlumno> {
+    return this.http.post<MiSolicitudAlumno>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/solicitudes-alumno`,
+      { sedeId },
+    );
+  }
+
+  miSolicitudAlumno(institucionId: string): Observable<MiSolicitudAlumno> {
+    return this.http.get<MiSolicitudAlumno>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/solicitudes-alumno/mia`,
+    );
+  }
+
+  solicitudesAlumno(institucionId: string, sedeId: string): Observable<SolicitudAlumnoItem[]> {
+    return this.http.get<SolicitudAlumnoItem[]>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/solicitudes-alumno`,
+    );
+  }
+
+  aprobarSolicitudAlumno(institucionId: string, solicitudId: string): Observable<SolicitudAlumnoItem> {
+    return this.http.post<SolicitudAlumnoItem>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/solicitudes-alumno/${solicitudId}/aprobar`,
+      {},
+    );
+  }
+
+  rechazarSolicitudAlumno(institucionId: string, solicitudId: string): Observable<SolicitudAlumnoItem> {
+    return this.http.post<SolicitudAlumnoItem>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/solicitudes-alumno/${solicitudId}/rechazar`,
+      {},
+    );
+  }
+
+  categoriasPendientes(institucionId: string, sedeId: string): Observable<CategoriaPendiente[]> {
+    return this.http.get<CategoriaPendiente[]>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/categorias-pendientes`,
+    );
+  }
+
+  reconocerCategoria(institucionId: string, sedeId: string, membresiaId: string): Observable<AlumnoIncorporado> {
+    return this.http.post<AlumnoIncorporado>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/alumnos/${membresiaId}/reconocer-categoria`,
+      {},
+    );
+  }
+
+  alumnosDeSede(institucionId: string, sedeId: string): Observable<AlumnoIncorporado[]> {
+    return this.http.get<AlumnoIncorporado[]>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/alumnos`,
+    );
+  }
+
+  categoriaInstitucional(
+    institucionId: string,
+    sedeId: string,
+    membresiaId: string,
+  ): Observable<CategoriaInstitucionalActual> {
+    return this.http.get<CategoriaInstitucionalActual>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/alumnos/${membresiaId}/categoria-institucional`,
+    );
+  }
+
+  corregirCategoria(
+    institucionId: string,
+    sedeId: string,
+    membresiaId: string,
+    categoriaActualId: string,
+    categoriaNuevaId: string,
+    observacion: string,
+  ): Observable<CategoriaInstitucionalActual> {
+    return this.http.post<CategoriaInstitucionalActual>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/alumnos/${membresiaId}/corregir-categoria`,
+      { categoriaActualId, categoriaNuevaId, observacion: observacion.trim() || null },
+    );
+  }
+
+  historialCategoria(
+    institucionId: string,
+    sedeId: string,
+    membresiaId: string,
+  ): Observable<CategoriaHistorialItem[]> {
+    return this.http.get<CategoriaHistorialItem[]>(
+      `${environment.apiBaseUrl}/instituciones/${institucionId}/sedes/${sedeId}/alumnos/${membresiaId}/categoria-historial`,
+    );
+  }
+
+  avisos(): Observable<AvisoInterno[]> {
+    return this.http.get<AvisoInterno[]>(`${environment.apiBaseUrl}/avisos`);
   }
 
   categorias(): Observable<CategoriaCatalogo[]> {

@@ -44,6 +44,7 @@ describe('DetalleInstitucion dashboard', () => {
     });
     http.expectOne('/api/instituciones/inst-1/solicitudes-profesor').flush([]);
     http.expectOne('/api/instituciones/como-profesor').flush([]);
+    http.expectOne(`${environment.apiBaseUrl}/avisos`).flush([]);
     fixture.detectChanges();
 
     const texto = fixture.nativeElement.textContent as string;
@@ -59,6 +60,10 @@ describe('DetalleInstitucion dashboard', () => {
       'a[href="/instituciones/inst-1/sedes/sede-1"]',
     ) as HTMLAnchorElement | null;
     expect(enlaceSede).toBeTruthy();
+    const enlaceEventos = fixture.nativeElement.querySelector(
+      'a[href="/instituciones/inst-1/eventos"]',
+    ) as HTMLAnchorElement | null;
+    expect(enlaceEventos?.textContent).toContain('Eventos');
     http.verify();
   });
 
@@ -141,14 +146,17 @@ describe('DetalleInstitucion dashboard', () => {
     });
     http.expectOne('/api/instituciones/inst-1/solicitudes-profesor').flush([]);
     http.expectOne('/api/instituciones/como-profesor').flush([]);
+    http.expectOne(`${environment.apiBaseUrl}/avisos`).flush([]);
     fixture.detectChanges();
 
-    const volver = fixture.nativeElement.querySelector('a[href="/bienvenida"]') as HTMLAnchorElement;
-    volver.click();
-    const extras = navigateSpy.mock.calls.at(-1)?.[1] as { state?: { permanecer?: boolean } } | undefined;
-    expect(extras?.state?.permanecer).toBe(true);
+    const volver = fixture.nativeElement.querySelector('a[href="/organizador/instituciones"]') as HTMLAnchorElement;
+    expect(volver).toBeTruthy();
+    const cierres = Array.from(fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>).filter(
+      (boton) => boton.textContent?.includes('Cerrar sesión'),
+    );
+    expect(cierres).toHaveLength(1);
 
-    (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
+    cierres[0].click();
     http.expectOne(`${environment.apiBaseUrl}/auth/logout`).flush('');
     http.verify();
   });

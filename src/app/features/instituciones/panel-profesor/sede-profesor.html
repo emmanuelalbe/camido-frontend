@@ -1,5 +1,5 @@
+<app-cabecera-sesion />
 <main class="shell">
-  <p class="brand">Cami-Do</p>
   @if (cargando()) {
     <p class="copy">Cargando sede…</p>
   } @else if (error()) {
@@ -17,10 +17,113 @@
       <p class="copy">Sede principal</p>
     }
     <p class="copy">Estado {{ datos.estado }}</p>
+    <app-avisos-internos [avisos]="avisos()" />
     <p class="copy">{{ datos.direccion || 'Sin dirección' }} · {{ datos.localidad || 'Sin localidad' }}</p>
+    <section class="bloque" aria-label="Alumnos en espera">
+      <h2>Alumnos en espera</h2>
+      @if (espera().length === 0) {
+        <p class="copy">No hay solicitudes pendientes.</p>
+      } @else {
+        <ul class="lista">
+          @for (solicitud of espera(); track solicitud.id) {
+            <li>
+              <p class="copy">{{ solicitud.solicitanteNombre }} · {{ solicitud.sedeNombre }}</p>
+              <p class="copy">Categoría declarada: {{ categoriaDeclarada(solicitud.categoriaDeclarada) }}</p>
+              <p class="copy">Estado: {{ solicitud.estado }}</p>
+              @if (confirmacion()?.id === solicitud.id) {
+                <p class="copy">
+                  {{ confirmacion()?.accion === 'aprobar' ? '¿Aprobar el ingreso?' : '¿Rechazar el ingreso?' }}
+                  Aprobar no reconoce la categoría.
+                </p>
+                <button type="button" (click)="confirmar()" [disabled]="resolviendo()">
+                  {{ resolviendo() ? 'Guardando…' : 'Confirmar' }}
+                </button>
+                <button type="button" class="secundario" (click)="cancelarConfirmacion()" [disabled]="resolviendo()">
+                  Cancelar
+                </button>
+              } @else {
+                <button type="button" (click)="pedirConfirmacion(solicitud.id, 'aprobar')">Aprobar</button>
+                <button type="button" class="secundario" (click)="pedirConfirmacion(solicitud.id, 'rechazar')">
+                  Rechazar
+                </button>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="bloque" aria-label="Categorías pendientes">
+      <h2>Categorías pendientes</h2>
+      @if (categorias().length === 0) {
+        <p class="copy">No hay categorías pendientes.</p>
+      } @else {
+        <ul class="lista">
+          @for (alumno of categorias(); track alumno.membresiaId) {
+            <li>
+              <p class="copy">{{ alumno.nombreCompleto }} · {{ alumno.sedeNombre }}</p>
+              <p class="copy">Cinturón actual: Pendiente de reconocimiento</p>
+              @if (alumno.categoriaDeclarada) {
+                <p class="copy secundaria">Declaró: {{ alumno.categoriaDeclarada }}</p>
+              }
+              @if (alumno.categoriaDeclarada) {
+                @if (confirmacionCategoria() === alumno.membresiaId) {
+                  <p class="copy">¿Confirmás que reconocés institucionalmente la categoría declarada de este alumno?</p>
+                  <button type="button" (click)="confirmarCategoria()" [disabled]="resolviendo()">
+                    {{ resolviendo() ? 'Guardando…' : 'Confirmar' }}
+                  </button>
+                  <button type="button" class="secundario" (click)="cancelarConfirmacionCategoria()" [disabled]="resolviendo()">
+                    Cancelar
+                  </button>
+                } @else {
+                  <button type="button" (click)="pedirConfirmacionCategoria(alumno.membresiaId)">Reconocer categoría</button>
+                }
+              }
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="bloque" aria-label="Alumnos de la sede">
+      <h2>Alumnos de la sede</h2>
+      @if (alumnos().length === 0) {
+        <p class="copy">Todavía no hay alumnos incorporados.</p>
+      } @else {
+        <div class="encabezado-tabla" aria-hidden="true">
+          <span>Alumno</span>
+          <span>Cinturón actual</span>
+        </div>
+        <div class="grilla-alumnos">
+          @for (alumno of alumnos(); track alumno.membresiaId) {
+            <article class="fila-alumno">
+              <p class="celda">
+                <span class="rotulo">Alumno</span>
+                {{ alumno.nombreCompleto }}
+              </p>
+              <p class="celda">
+                <span class="rotulo">Cinturón actual</span>
+                <span class="linea">
+                  <span class="valor">{{ cinturonActual(alumno) }}</span>
+                  @if (alumno.categoriaReconocida) {
+                    <span class="estado">Reconocida</span>
+                  }
+                </span>
+                @if (!alumno.categoriaReconocida && alumno.categoriaDeclarada) {
+                  <span class="declaro">Declaró: {{ alumno.categoriaDeclarada }}</span>
+                }
+              </p>
+            </article>
+          }
+        </div>
+      }
+    </section>
+    @if (mensaje()) {
+      <p class="copy">{{ mensaje() }}</p>
+    }
+
     <nav class="pie">
       <a [routerLink]="['/profesor/instituciones', institucionId()]">Volver al panel</a>
-      <button type="button" (click)="salir()">Cerrar sesión</button>
     </nav>
   }
 </main>

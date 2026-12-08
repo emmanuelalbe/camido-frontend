@@ -1,20 +1,19 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../auth/auth.service';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CabeceraSesion } from '../../auth/cabecera-sesion/cabecera-sesion';
 import { esAccesoDenegado } from '../error-http';
-import { InstitucionDashboard, InstitucionService, SolicitudProfesorItem } from '../institucion.service';
+import { AvisosInternos } from '../avisos-internos/avisos-internos';
+import { AvisoInterno, InstitucionDashboard, InstitucionService, SolicitudProfesorItem } from '../institucion.service';
 
 @Component({
-  selector: 'app-detalle-institucion',
-  imports: [RouterLink],
+    selector: 'app-detalle-institucion',
+    imports: [RouterLink, AvisosInternos, CabeceraSesion],
   templateUrl: './detalle-institucion.html',
   styleUrl: './detalle-institucion.css',
 })
 export class DetalleInstitucion implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
   private readonly instituciones = inject(InstitucionService);
 
   protected readonly dashboard = signal<InstitucionDashboard | null>(null);
@@ -26,12 +25,7 @@ export class DetalleInstitucion implements OnInit {
   protected readonly confirmacion = signal<{ id: string; accion: 'aprobar' | 'rechazar' } | null>(null);
   protected readonly resolviendo = signal(false);
   protected readonly puedeVerPanelProfesor = signal(false);
-
-  protected salir(): void {
-    this.auth.logout().subscribe({
-      next: () => void this.router.navigateByUrl('/login'),
-    });
-  }
+  protected readonly avisos = signal<AvisoInterno[]>([]);
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -46,6 +40,10 @@ export class DetalleInstitucion implements OnInit {
         this.cargando.set(false);
         this.cargarSolicitudes(resumen.id);
         this.marcarPanelProfesor(resumen.id);
+        this.instituciones.avisos().subscribe({
+          next: (lista) => this.avisos.set(lista.filter((aviso) => aviso.institucionId === resumen.id)),
+          error: () => this.avisos.set([]),
+        });
       },
       error: (error: unknown) => {
         this.cargando.set(false);

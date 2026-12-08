@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 .shell {
@@ -15,15 +18,16 @@
 
 .brand {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.2rem, 6vw, 3rem);
-  letter-spacing: -0.045em;
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #fff;
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--muted);
+  color: #fff;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -31,19 +35,20 @@
 
 h1 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.7rem, 4vw, 2.3rem);
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 400;
+  color: #fff;
 }
 
 .copy,
 .error {
   margin: 0;
-  color: var(--muted);
+  color: #fff;
 }
 
 .error {
-  color: #8b2f2f;
+  color: #ff8aa0;
 }
 
 .formulario {
@@ -55,24 +60,20 @@ label {
   display: grid;
   gap: 0.35rem;
   font-size: 0.95rem;
-  color: var(--ink);
+  color: #fff;
 }
 
 input,
-select,
-button {
+select {
   font: inherit;
   padding: 0.55rem 0.65rem;
-  border: 1px solid #c5d0dc;
-  border-radius: 0.35rem;
+  border: 1px solid #d8d8d8;
+  border-radius: 0.45rem;
   background: #fff;
 }
 
 button {
-  cursor: pointer;
-  background: var(--ink);
-  color: #fff;
-  border-color: var(--ink);
+  justify-self: start;
 }
 
 button:disabled {
@@ -85,5 +86,7 @@ button:disabled {
 }
 
 .pie a {
-  color: var(--ink);
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

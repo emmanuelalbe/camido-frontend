@@ -1,0 +1,76 @@
+<app-cabecera-sesion />
+<main class="shell">
+  <h1>Solicitar ingreso como alumno</h1>
+  <p class="copy">
+    Elegí una institución y una sede activa. La solicitud no te incorpora hasta que el profesor responsable la apruebe.
+    Tu categoría declarada no queda reconocida.
+  </p>
+
+  <form (submit)="$event.preventDefault(); buscar()">
+    <label>
+      Nombre o código
+      <input type="search" [value]="texto()" (input)="actualizarTexto($event)" maxlength="150" />
+    </label>
+    <button type="submit" [disabled]="buscando()">{{ buscando() ? 'Buscando…' : 'Buscar' }}</button>
+  </form>
+
+  @if (resultados().length > 0) {
+    <ul class="lista">
+      @for (institucion of resultados(); track institucion.id) {
+        <li>
+          <button type="button" (click)="elegir(institucion)">
+            {{ institucion.nombre }}
+            <span class="codigo">{{ institucion.codigo }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (elegida(); as institucion) {
+    <section class="bloque">
+      <h2>{{ institucion.nombre }}</h2>
+      <p class="copy">Código {{ institucion.codigo }}</p>
+      @if (solicitud()?.estado) {
+        <p class="copy">{{ etiqueta(solicitud()!.estado) }}</p>
+        @if (solicitud()?.sedeNombre) {
+          <p class="copy">Sede: {{ solicitud()?.sedeNombre }}</p>
+        }
+      }
+      @if (solicitud()?.categoriaDeclarada) {
+        <p class="copy">Categoría declarada: {{ solicitud()?.categoriaDeclarada }}. No es oficial.</p>
+      }
+      @if (solicitud()?.estado !== 'PENDIENTE' && solicitud()?.estado !== 'APROBADA') {
+        @if (sedes().length === 0) {
+          <p class="copy">Esta institución no tiene sedes activas para ingresar.</p>
+        } @else if (!confirmando()) {
+          <label>
+            Sede
+            <select [value]="sedeId()" (change)="elegirSede($event)">
+              <option value="">Elegí una sede</option>
+              @for (sede of sedes(); track sede.id) {
+                <option [value]="sede.id">
+                  {{ sede.nombre }}{{ sede.esPrincipal ? ' (Principal)' : '' }}
+                </option>
+              }
+            </select>
+          </label>
+          <button type="button" (click)="pedirConfirmacion()" [disabled]="!sedeId()">Continuar</button>
+        } @else {
+          <p class="copy">Vas a pedir ingreso a {{ nombreSede() }}. No cambia una sede que ya tengas.</p>
+          <button type="button" (click)="solicitar()" [disabled]="enviando()">
+            {{ enviando() ? 'Enviando…' : 'Confirmar solicitud' }}
+          </button>
+        }
+      }
+    </section>
+  }
+
+  @if (mensaje()) {
+    <p class="error">{{ mensaje() }}</p>
+  }
+  @if (errorSesion()) {
+    <a routerLink="/login">Iniciar sesión</a>
+  }
+  <a routerLink="/solicitudes">Volver</a>
+</main>

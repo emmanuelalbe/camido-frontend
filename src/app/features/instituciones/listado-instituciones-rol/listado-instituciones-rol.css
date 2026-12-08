@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
+}
+
+.shell {
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+h1,
+.copy {
+  margin: 0;
+  font-family: inherit;
+  color: #fff;
+}
+
+.accion,
+button.accion {
+  justify-self: start;
+  gap: 0.15rem;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.codigo {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: #111;
+}
+
+.secundario {
+  justify-self: start;
+}
+
+a:not(.accion):not(.secundario) {
+  color: #fff;
+  font-weight: 400;
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.error {
+  margin: 0;
+  color: #ff8aa0;
+}

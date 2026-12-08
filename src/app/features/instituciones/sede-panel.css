@@ -1,0 +1,245 @@
+:host {
+  --fondo: #0b1220;
+  --tarjeta: #152238;
+  --superficie: #1e3048;
+  --borde: #30435b;
+  --texto: #f1f5f9;
+  --secundario: #a7b6c9;
+  --acento: #b4e454;
+  --acento-hover: #c8f078;
+  --acento-ink: #17230a;
+  --exito: #34d399;
+  --aviso: #fbbf24;
+  --error: #fb7185;
+  display: block;
+  min-height: 100dvh;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Inter, 'Segoe UI', system-ui, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+:host ::ng-deep app-cabecera-sesion .barra {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: Inter, 'Segoe UI', system-ui, Arial, sans-serif;
+  border-bottom: 1px solid var(--borde);
+  max-width: 1200px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep app-cabecera-sesion .brand,
+:host ::ng-deep app-cabecera-sesion button {
+  font-family: inherit;
+  color: var(--texto);
+}
+
+:host ::ng-deep app-cabecera-sesion button {
+  min-height: 2.4rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.shell {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  width: min(1100px, calc(100% - 2.5rem));
+  margin-inline: auto;
+  padding: 1.5rem 0 3rem;
+}
+
+.miga,
+.volver {
+  color: var(--secundario);
+  font-size: 0.95rem;
+}
+
+.miga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.tarjeta,
+.cabecera-sede {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+}
+
+.cabecera-sede,
+.encabezado-bloque,
+.acciones,
+.insignias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.cabecera-sede {
+  justify-content: space-between;
+  align-items: end;
+}
+
+h1 {
+  margin: 0.15rem 0 0.55rem;
+  font-size: clamp(1.8rem, 3vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+
+.institucion,
+.etiqueta,
+.copy,
+.dato {
+  margin: 0;
+}
+
+.institucion,
+.etiqueta {
+  color: var(--secundario);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.copy,
+.dato span,
+.declaro {
+  color: var(--secundario);
+}
+
+.dato {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.dato strong,
+.valor {
+  color: var(--texto);
+  font-weight: 650;
+}
+
+.resumen {
+  display: grid;
+  gap: 1rem;
+}
+
+.badge,
+.estado {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--exito) 18%, transparent);
+  color: var(--exito);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.estado.inactiva,
+.estado.pendiente {
+  background: color-mix(in srgb, var(--aviso) 18%, transparent);
+  color: var(--aviso);
+}
+
+button,
+.btn-borde,
+.btn-principal,
+.btn-ghost,
+a.btn-borde {
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-grid;
+  align-content: center;
+}
+
+.btn-principal {
+  border: 0;
+  background: var(--acento);
+  color: var(--acento-ink);
+}
+
+.btn-ghost {
+  border: 0;
+  background: transparent;
+  color: var(--secundario);
+}
+
+a:not(.btn-borde) {
+  color: var(--acento);
+}
+
+.mensaje,
+.error {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: var(--superficie);
+}
+
+.mensaje {
+  color: var(--exito);
+}
+
+.error {
+  color: var(--error);
+}
+
+.aviso {
+  color: var(--aviso);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--secundario);
+  font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .resumen {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: start;
+  }
+}

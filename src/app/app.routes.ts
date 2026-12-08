@@ -26,6 +26,28 @@ export const routes: Routes = [
     loadComponent: () => import('./features/auth/bienvenida/bienvenida').then((m) => m.Bienvenida),
   },
   {
+    path: 'organizador/instituciones',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/listado-instituciones-rol/organizador-instituciones').then(
+        (m) => m.OrganizadorInstituciones,
+      ),
+  },
+  {
+    path: 'profesor/instituciones',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/listado-instituciones-rol/profesor-instituciones').then(
+        (m) => m.ProfesorInstitucionesLista,
+      ),
+  },
+  {
+    path: 'solicitudes',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/solicitudes-menu/solicitudes-menu').then((m) => m.SolicitudesMenu),
+  },
+  {
     path: 'profesor/instituciones/:institucionId/sedes/:sedeId',
     canActivate: [authGuard],
     loadComponent: () =>
@@ -36,6 +58,12 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/instituciones/panel-profesor/panel-profesor').then((m) => m.PanelProfesorVista),
+  },
+  {
+    path: 'alumno/solicitar',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/solicitar-alumno/solicitar-alumno').then((m) => m.SolicitarAlumno),
   },
   {
     path: 'profesor/solicitar',
@@ -54,6 +82,24 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'instituciones/:institucionId/eventos/nuevo',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/eventos/crear-evento').then((m) => m.CrearEvento),
+  },
+  {
+    path: 'instituciones/:institucionId/eventos/:eventoId',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/eventos/detalle-evento').then((m) => m.DetalleEvento),
+  },
+  {
+    path: 'instituciones/:institucionId/eventos',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/eventos/listado-eventos').then((m) => m.ListadoEventos),
+  },
+  {
     path: 'instituciones/:institucionId/sedes/nueva',
     canActivate: [authGuard],
     loadComponent: () =>
@@ -64,6 +110,18 @@ export const routes: Routes = [
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/instituciones/listado-sedes/listado-sedes').then((m) => m.ListadoSedes),
+  },
+  {
+    path: 'instituciones/:institucionId/sedes/:sedeId/alumnos',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/alumnos-sede/alumnos-sede').then((m) => m.AlumnosSede),
+  },
+  {
+    path: 'instituciones/:institucionId/sedes/:sedeId/editar',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/instituciones/editar-sede/editar-sede').then((m) => m.EditarSede),
   },
   {
     path: 'instituciones/:institucionId/sedes/:sedeId',

@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 .shell {
@@ -15,28 +18,33 @@
 
 .brand {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.5rem, 7vw, 3.75rem);
+  font-family: inherit;
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  color: var(--ink);
+  letter-spacing: -0.04em;
+  color: #fff;
 }
 
 h1 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.55rem, 4vw, 2rem);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 400;
+  color: #fff;
 }
 
 .copy {
   margin: 0;
-  max-width: 32ch;
-  font-family: 'IBM Plex Sans', system-ui, sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.55;
-  color: var(--muted);
+  max-width: 42ch;
+  color: #fff;
+  font-family: inherit;
+  line-height: 1.5;
+}
+
+a {
+  justify-self: start;
+  color: #fff;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }

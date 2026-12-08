@@ -1,12 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CabeceraSesion } from '../../auth/cabecera-sesion/cabecera-sesion';
 import { esAccesoDenegado } from '../error-http';
 import { InstitucionService, SedeListadoItem } from '../institucion.service';
 
 @Component({
   selector: 'app-listado-sedes',
-  imports: [RouterLink],
+  imports: [RouterLink, CabeceraSesion],
   templateUrl: './listado-sedes.html',
   styleUrl: './listado-sedes.css',
 })

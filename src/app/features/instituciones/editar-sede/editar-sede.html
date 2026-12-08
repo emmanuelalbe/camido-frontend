@@ -1,0 +1,140 @@
+<app-cabecera-sesion />
+<main class="shell">
+  @if (cargando()) {
+    <p class="copy">Cargando sede…</p>
+  } @else if (error()) {
+    <h1>Editar sede</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a class="btn-borde" [routerLink]="['/instituciones', institucionId(), 'sedes', sedeId()]">Volver a la sede</a>
+    }
+  } @else if (sede(); as detalle) {
+    <a class="volver" [routerLink]="['/instituciones', detalle.institucionId, 'sedes', detalle.id]">Volver a la sede</a>
+    <header>
+      <p class="institucion">{{ detalle.institucionNombre }}</p>
+      <h1>Editar {{ detalle.nombre }}</h1>
+      <p class="insignias">
+        @if (detalle.esPrincipal) {
+          <span class="badge">Sede Principal</span>
+        }
+        <span class="estado" [class.inactiva]="detalle.estado === 'INACTIVA'">{{ detalle.estado }}</span>
+      </p>
+    </header>
+
+    <form class="tarjeta formulario" [formGroup]="form" (ngSubmit)="guardar()">
+      <h2>Datos de la sede</h2>
+      <label>
+        Nombre
+        <input type="text" formControlName="nombre" maxlength="150" />
+      </label>
+      <label>
+        Dirección
+        <input type="text" formControlName="direccion" maxlength="300" />
+      </label>
+      <label>
+        Localidad
+        <input type="text" formControlName="localidad" maxlength="150" />
+      </label>
+      <fieldset class="horarios">
+        <legend>Horarios semanales</legend>
+        @for (grupo of horarios.controls; track $index; let i = $index) {
+          <div class="fila-horario" [formGroup]="grupo">
+            <select formControlName="diaSemana">
+              @for (dia of diasSemana; track dia[0]) {
+                <option [value]="valoresDia[dia[0]]">{{ dia[1] }}</option>
+              }
+            </select>
+            <input type="time" formControlName="horaInicio" />
+            <input type="time" formControlName="horaFin" />
+            <input type="text" formControlName="descripcion" placeholder="Actividad (opcional)" maxlength="200" />
+            <button type="button" class="btn-ghost" (click)="quitarHorario(i)">Quitar</button>
+          </div>
+        }
+        <button type="button" class="btn-borde" (click)="agregarHorario()">Agregar horario</button>
+      </fieldset>
+      <div class="acciones">
+        <button type="submit" class="btn-principal" [disabled]="guardando() || form.invalid">
+          {{ guardando() ? 'Guardando…' : 'Guardar cambios' }}
+        </button>
+      </div>
+    </form>
+
+    <section class="tarjeta" aria-label="Profesor responsable">
+      <h2>Profesor responsable</h2>
+      <p class="dato">
+        <span>Actual</span>
+        <strong>{{ detalle.profesorResponsable.nombreCompleto }}</strong>
+      </p>
+      <p class="copy">El cambio queda registrado en el historial de responsables. No modifica los roles.</p>
+      @if (!cambiandoResponsable()) {
+        <button type="button" class="btn-borde" (click)="abrirCambioResponsable()">Cambiar profesor responsable</button>
+      } @else if (otrosProfesores().length === 0) {
+        <p class="copy">No hay otros profesores activos en esta institución para asignar.</p>
+        <button type="button" class="btn-ghost" (click)="cancelarCambio()">Cerrar</button>
+      } @else {
+        <label>
+          Nuevo profesor responsable
+          <select [value]="profesorElegidoId()" (change)="elegirProfesor($event)">
+            <option value="">Elegí un profesor</option>
+            @for (profesor of otrosProfesores(); track profesor.membresiaId) {
+              <option [value]="profesor.membresiaId">{{ profesor.nombreCompleto }}</option>
+            }
+          </select>
+        </label>
+        @if (!confirmandoCambio()) {
+          <button type="button" class="btn-principal" (click)="pedirConfirmacion()" [disabled]="!profesorElegidoId()">
+            Continuar
+          </button>
+        } @else {
+          <p class="copy">
+            {{ detalle.profesorResponsable.nombreCompleto }} deja la sede.
+            {{ nombreElegido() }} queda a cargo. Los roles institucionales no cambian.
+          </p>
+          <button type="button" class="btn-principal" (click)="confirmarCambio()" [disabled]="enviandoCambio()">
+            {{ enviandoCambio() ? 'Guardando…' : 'Confirmar cambio' }}
+          </button>
+        }
+        <button type="button" class="btn-ghost" (click)="cancelarCambio()" [disabled]="enviandoCambio()">Cancelar</button>
+      }
+    </section>
+
+    <section class="tarjeta" aria-label="Fotografías">
+      <h2>Fotografías</h2>
+      @if (!detalle.fotografiasSubidaHabilitada) {
+        <p class="aviso">Todavía no se pueden subir fotografías. El almacenamiento no está configurado.</p>
+      }
+      @if (detalle.fotografias.length === 0) {
+        <p class="copy">Sin fotografías.</p>
+      } @else {
+        <div class="galeria">
+          @for (foto of detalle.fotografias; track foto.id) {
+            <figure>
+              <img [src]="urlFoto(foto.id)" [alt]="foto.nombreArchivo" loading="lazy" />
+              <figcaption>
+                <span>{{ foto.nombreArchivo }}</span>
+                <button type="button" class="btn-ghost" (click)="eliminarFoto(foto.id)" [disabled]="subiendoFoto()">
+                  Eliminar
+                </button>
+              </figcaption>
+            </figure>
+          }
+        </div>
+      }
+      <label>
+        Subir imagen (JPEG, PNG o WebP, máx. 5 MB)
+        <input
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          (change)="onArchivoFoto($event)"
+          [disabled]="subiendoFoto() || !detalle.fotografiasSubidaHabilitada"
+        />
+      </label>
+    </section>
+
+    @if (mensajeOperacion()) {
+      <p class="mensaje">{{ mensajeOperacion() }}</p>
+    }
+  }
+</main>

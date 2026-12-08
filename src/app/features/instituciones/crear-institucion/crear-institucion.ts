@@ -3,12 +3,13 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../auth/auth.service';
+import { CabeceraSesion } from '../../auth/cabecera-sesion/cabecera-sesion';
 import { CategoriaCatalogo } from '../../auth/registro/registro.service';
 import { CrearInstitucionDatos, InstitucionService } from '../institucion.service';
 
 @Component({
   selector: 'app-crear-institucion',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, CabeceraSesion],
   templateUrl: './crear-institucion.html',
   styleUrl: './crear-institucion.css',
 })

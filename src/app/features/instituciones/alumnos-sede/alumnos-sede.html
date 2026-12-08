@@ -1,0 +1,143 @@
+<app-cabecera-sesion />
+<main class="shell">
+  @if (cargando()) {
+    <p class="copy">Cargando alumnos…</p>
+  } @else if (error()) {
+    <h1>Alumnos</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a class="btn-borde" [routerLink]="['/instituciones', institucionId(), 'sedes', sedeId()]">Volver a la sede</a>
+    }
+  } @else if (sede(); as detalle) {
+    <a class="volver" [routerLink]="['/instituciones', detalle.institucionId, 'sedes', detalle.id]">Volver a la sede</a>
+    <header>
+      <p class="institucion">{{ detalle.institucionNombre }}</p>
+      <h1>Alumnos de {{ detalle.nombre }}</h1>
+      <p class="copy">{{ textoCantidad() }}</p>
+    </header>
+
+    @if (alumnos().length === 0) {
+      <p class="copy">Todavía no hay alumnos incorporados en esta sede.</p>
+    } @else {
+      <div class="filtros">
+        <label>
+          Buscar por nombre
+          <input type="search" placeholder="Nombre o apellido" [value]="textoBusqueda()" (input)="buscarAlumno($event)" />
+        </label>
+        <label>
+          Cinturón actual
+          <select [value]="filtroCinturon()" (change)="filtrarCinturon($event)">
+            <option value="todos">Todos</option>
+            <option value="pendientes">Pendiente de reconocimiento</option>
+            @for (cinturon of cinturones(); track cinturon) {
+              <option [value]="cinturon">{{ cinturon }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      @if (alumnosVisibles().length === 0) {
+        <p class="copy">Ningún alumno coincide con esa búsqueda.</p>
+      } @else {
+        <div class="encabezado-tabla" aria-hidden="true">
+          <span>Alumno</span>
+          <span>Cinturón actual</span>
+          <span>Acciones</span>
+        </div>
+        <div class="grilla-alumnos">
+          @for (alumno of alumnosVisibles(); track alumno.membresiaId) {
+            <article class="fila-alumno">
+              <p class="celda">
+                <span class="rotulo">Alumno</span>
+                {{ alumno.nombreCompleto }}
+              </p>
+              <p class="celda">
+                <span class="rotulo">Cinturón actual</span>
+                <span class="linea">
+                  <span class="valor">{{ textoCinturon(alumno) }}</span>
+                  @if (alumno.categoriaReconocida) {
+                    <span class="estado">Reconocida</span>
+                  }
+                </span>
+                @if (!alumno.categoriaReconocida && alumno.categoriaDeclarada) {
+                  <span class="declaro">Declaró: {{ alumno.categoriaDeclarada }}</span>
+                }
+              </p>
+              <div class="acciones">
+                @if (alumno.categoriaReconocida) {
+                  <button type="button" class="btn-borde" (click)="abrirCorreccion(alumno)">Corregir categoría</button>
+                  <button type="button" class="btn-ghost" (click)="verHistorialCategoria(alumno.membresiaId)">Ver historial</button>
+                }
+              </div>
+              @if (correccion()?.membresiaId === alumno.membresiaId && categoriaActual(); as actual) {
+                <div class="panel-alumno">
+                  @if (!confirmandoCorreccion()) {
+                    <p class="copy">Categoría actual: {{ actual.categoriaNombre }}</p>
+                    <label>
+                      Nueva categoría
+                      <select [value]="categoriaNuevaId()" (change)="elegirCategoriaNueva($event)">
+                        <option value="">Elegí una categoría</option>
+                        @for (categoria of catalogo(); track categoria.id) {
+                          <option [value]="categoria.id">{{ categoria.nombre }}</option>
+                        }
+                      </select>
+                    </label>
+                    <label>
+                      Observación (opcional)
+                      <textarea [value]="observacion()" (input)="actualizarObservacion($event)" maxlength="500"></textarea>
+                    </label>
+                    <div class="acciones">
+                      <button type="button" class="btn-principal" (click)="revisarCorreccion()" [disabled]="!categoriaNuevaId()">Revisar</button>
+                      <button type="button" class="btn-ghost" (click)="cancelarCorreccion()">Cancelar</button>
+                    </div>
+                  } @else {
+                    <p class="copy">Alumno: {{ actual.alumnoNombre }}</p>
+                    <p class="copy">Institución: {{ detalle.institucionNombre }}</p>
+                    <p class="copy">Sede: {{ detalle.nombre }}</p>
+                    <p class="copy">Categoría actual: {{ actual.categoriaNombre }}</p>
+                    <p class="copy">Nueva categoría: {{ nombreCategoriaNueva() }}</p>
+                    @if (observacion().trim()) {
+                      <p class="copy">Observación: {{ observacion().trim() }}</p>
+                    }
+                    <div class="acciones">
+                      <button type="button" class="btn-principal" (click)="confirmarCorreccion()" [disabled]="enviandoCorreccion()">
+                        {{ enviandoCorreccion() ? 'Guardando…' : 'Confirmar corrección' }}
+                      </button>
+                      <button type="button" class="btn-ghost" (click)="cancelarCorreccion()" [disabled]="enviandoCorreccion()">
+                        Cancelar
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+              @if (historialAlumnoId() === alumno.membresiaId) {
+                <div class="panel-alumno">
+                  <p class="etiqueta">Historial de categoría</p>
+                  @if (historialCategoria().length === 0) {
+                    <p class="copy">Todavía no hay correcciones registradas.</p>
+                  } @else {
+                    <ul class="lista">
+                      @for (item of historialCategoria(); track item.id) {
+                        <li>
+                          {{ item.categoriaAnterior }} → {{ item.categoriaNueva }}
+                          · {{ item.organizadorNombre }}
+                          @if (item.observacion) {
+                            · {{ item.observacion }}
+                          }
+                        </li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+            </article>
+          }
+        </div>
+      }
+    }
+    @if (mensajeOperacion()) {
+      <p class="mensaje">{{ mensajeOperacion() }}</p>
+    }
+  }
+</main>

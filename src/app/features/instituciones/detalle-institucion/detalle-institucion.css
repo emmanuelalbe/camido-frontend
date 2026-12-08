@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 .shell {
@@ -15,15 +18,16 @@
 
 .brand {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.2rem, 6vw, 3rem);
-  letter-spacing: -0.045em;
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: #fff;
 }
 
 .eyebrow {
   margin: 0;
-  color: var(--muted);
+  color: #fff;
   font-size: 0.95rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -31,15 +35,16 @@
 
 h1 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.7rem, 4vw, 2.3rem);
-  color: var(--ink);
+  font-family: inherit;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 400;
+  color: #fff;
 }
 
 .codigo,
 .copy {
   margin: 0;
-  color: var(--muted);
+  color: #fff;
 }
 
 .indicadores {
@@ -52,21 +57,21 @@ h1 {
   display: grid;
   gap: 0.25rem;
   padding: 0.9rem 0.85rem;
-  border: 1px solid #c5d0dc;
+  border: 1px solid #d8d8d8;
   border-radius: 0.45rem;
-  background: rgba(255, 255, 255, 0.72);
+  background: transparent;
 }
 
 .valor {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
+  font-family: inherit;
   font-size: clamp(1.6rem, 4vw, 2rem);
-  color: var(--ink);
+  color: #fff;
 }
 
 .etiqueta {
   margin: 0;
-  color: var(--muted);
+  color: #fff;
   font-size: 0.92rem;
 }
 
@@ -79,8 +84,10 @@ h1 {
 
 h2 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: inherit;
   font-size: 1.35rem;
+  font-weight: 400;
+  color: #fff;
 }
 
 .solicitudes {
@@ -95,30 +102,14 @@ h2 {
   gap: 0.55rem 0.75rem;
   align-items: center;
   padding: 0.85rem;
-  border: 1px solid #c5d0dc;
+  border: 1px solid #d8d8d8;
   border-radius: 0.45rem;
-  background: rgba(255, 255, 255, 0.72);
+  background: transparent;
 }
 
 button,
 .secundario {
-  min-height: 2.5rem;
-  padding: 0 0.9rem;
-  border-radius: 0.4rem;
-  font: 600 0.95rem 'IBM Plex Sans', system-ui, sans-serif;
-  cursor: pointer;
-}
-
-button {
-  border: 0;
-  background: var(--accent);
-  color: #fff;
-}
-
-.secundario {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, #c5d0dc);
+  justify-self: start;
 }
 
 .acceso {
@@ -126,27 +117,27 @@ button {
   gap: 0.2rem;
   padding: 0.9rem 0.95rem;
   border-radius: 0.45rem;
-  border: 1px solid #c5d0dc;
+  border: 1px solid #d8d8d8;
   text-decoration: none;
 }
 
 .acceso.activo {
-  background: color-mix(in srgb, var(--accent) 10%, #fff);
-  border-color: color-mix(in srgb, var(--accent) 35%, #c5d0dc);
+  background: transparent;
+  border-color: #d4ff24;
 }
 
 .acceso.futuro {
-  background: rgba(255, 255, 255, 0.45);
-  opacity: 0.85;
+  background: transparent;
+  opacity: 0.7;
 }
 
 .acceso-titulo {
-  font-weight: 600;
-  color: var(--ink);
+  font-weight: 700;
+  color: #fff;
 }
 
 .acceso-copy {
-  color: var(--muted);
+  color: #fff;
   font-size: 0.92rem;
 }
 
@@ -157,24 +148,18 @@ button {
   align-items: center;
 }
 
-.pie button {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--accent);
-  font: 600 1rem 'IBM Plex Sans', system-ui, sans-serif;
-  cursor: pointer;
-}
 
 .error {
   margin: 0;
-  color: #9f1239;
+  color: #ff8aa0;
 }
 
 a {
-  color: var(--accent);
-  font-weight: 600;
+  color: #fff;
+  font-weight: 400;
   justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 @media (max-width: 640px) {

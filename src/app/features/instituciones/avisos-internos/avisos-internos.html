@@ -1,0 +1,14 @@
+@if (avisos().length > 0) {
+  <section class="avisos" aria-label="Avisos de categoría">
+    <h2>Avisos</h2>
+    <ul>
+      @for (aviso of avisos(); track aviso.id) {
+        <li>
+          {{ aviso.institucionNombre }} · {{ aviso.sedeNombre }}.
+          La categoría institucional de {{ aviso.alumnoNombre }} pasó de {{ aviso.categoriaAnterior }} a
+          {{ aviso.categoriaNueva }}.
+        </li>
+      }
+    </ul>
+  </section>
+}

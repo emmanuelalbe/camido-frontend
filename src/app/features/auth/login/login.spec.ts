@@ -111,13 +111,13 @@ describe('Login y sesión', () => {
       email: 'ana@example.com',
       emailVerificado: true,
     });
-    const bienvenida = await pending;
-    http.expectOne(`${environment.apiBaseUrl}/instituciones/mias`).flush([]);
-    http.expectOne(`${environment.apiBaseUrl}/instituciones/como-profesor`).flush([]);
+    await pending;
+    http.expectOne(`${environment.apiBaseUrl}/avisos`).flush([]);
     harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain('Ana');
+    expect(harness.routeNativeElement?.textContent).toContain('Cerrar sesión');
 
-    bienvenida['salir']();
+    (harness.routeNativeElement?.querySelector('button') as HTMLButtonElement).click();
     const logout = http.expectOne(`${environment.apiBaseUrl}/auth/logout`);
     expect(logout.request.method).toBe('POST');
     logout.flush('');

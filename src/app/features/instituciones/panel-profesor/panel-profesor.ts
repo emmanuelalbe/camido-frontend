@@ -1,20 +1,18 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../auth/auth.service';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+import { CabeceraSesion } from '../../auth/cabecera-sesion/cabecera-sesion';
 import { esAccesoDenegado } from '../error-http';
 import { InstitucionService, PanelProfesor } from '../institucion.service';
 
 @Component({
   selector: 'app-panel-profesor',
-  imports: [RouterLink],
+  imports: [RouterLink, CabeceraSesion],
   templateUrl: './panel-profesor.html',
   styleUrl: './panel-profesor.css',
 })
 export class PanelProfesorVista implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
   private readonly instituciones = inject(InstitucionService);
 
   protected readonly panel = signal<PanelProfesor | null>(null);
@@ -35,12 +33,6 @@ export class PanelProfesorVista implements OnInit {
         this.cargando.set(false);
       },
       error: (error: unknown) => this.fallo(error, 'No pudimos cargar el panel de profesor.'),
-    });
-  }
-
-  protected salir(): void {
-    this.auth.logout().subscribe({
-      next: () => void this.router.navigateByUrl('/login'),
     });
   }
 

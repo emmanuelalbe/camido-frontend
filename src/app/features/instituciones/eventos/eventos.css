@@ -1,0 +1,28 @@
+.grilla,
+.secciones,
+.turno {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.evento,
+.seccion {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.resumen {
+  display: grid;
+  gap: 0.35rem;
+}
+
+@media (min-width: 52rem) {
+  .grilla {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .secciones {
+    grid-template-columns: 1fr 1fr;
+  }
+}

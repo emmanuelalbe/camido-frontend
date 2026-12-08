@@ -1,0 +1,43 @@
+<app-cabecera-sesion />
+<main class="shell">
+  @if (cargando()) {
+    <p class="copy">Cargando eventos…</p>
+  } @else if (error()) {
+    <h1>Eventos</h1>
+    <p class="error">{{ error() }}</p>
+    @if (errorSesion()) {
+      <a routerLink="/login">Iniciar sesión</a>
+    } @else {
+      <a class="btn-borde" [routerLink]="['/instituciones', institucionId()]">Volver</a>
+    }
+  } @else {
+    <a class="volver" [routerLink]="['/instituciones', institucionId()]">Volver</a>
+    <header class="cabecera-sede">
+      <div>
+        <p class="institucion">Institución</p>
+        <h1>Eventos</h1>
+        <p class="copy">Exámenes de esta institución.</p>
+      </div>
+      <a class="btn-principal" [routerLink]="['/instituciones', institucionId(), 'eventos', 'nuevo']">Crear examen</a>
+    </header>
+
+    @if (lista().length === 0) {
+      <p class="copy">Todavía no hay exámenes creados.</p>
+    } @else {
+      <div class="grilla">
+        @for (evento of lista(); track evento.id) {
+          <article class="tarjeta evento">
+            <div>
+              <p class="etiqueta">{{ evento.estado === 'PUBLICADO' ? 'Publicado' : 'Borrador' }}</p>
+              <h2>{{ evento.nombre }}</h2>
+              <p>{{ fecha(evento.fecha) }} · {{ hora(evento.horaInicio) }}</p>
+              <p class="copy">{{ evento.lugar }}</p>
+              <p class="copy">{{ evento.categoriaMinima }} a {{ evento.categoriaMaxima }}</p>
+            </div>
+            <a class="btn-borde" [routerLink]="['/instituciones', institucionId(), 'eventos', evento.id]">Ver detalle</a>
+          </article>
+        }
+      </div>
+    }
+  }
+</main>

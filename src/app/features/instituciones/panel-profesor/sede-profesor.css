@@ -1,6 +1,9 @@
 :host {
   display: block;
   min-height: 100dvh;
+  background: #030407;
+  color: #fff;
+  font-family: Consolas, 'Courier New', ui-monospace, monospace;
 }
 
 .shell {
@@ -15,23 +18,46 @@
 
 .brand {
   margin: 0;
-  font-family: 'Outfit', sans-serif;
-  font-size: clamp(2.2rem, 6vw, 3rem);
+  font-family: inherit;
+  font-size: clamp(2.4rem, 8vw, 3.1rem);
+  font-weight: 700;
 }
 
 h1,
 .copy,
 .eyebrow {
   margin: 0;
+  font-family: inherit;
+  color: #fff;
 }
 
 h1 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
 }
 
-.copy,
-.eyebrow {
-  color: var(--muted);
+.bloque,
+.lista {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #fff;
+}
+
+button,
+.secundario {
+  justify-self: start;
 }
 
 .pie {
@@ -41,20 +67,98 @@ h1 {
   align-items: center;
 }
 
-a,
-.pie button {
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.pie button {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  font: 600 1rem 'IBM Plex Sans', system-ui, sans-serif;
-  cursor: pointer;
+a {
+  color: #fff;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .error {
-  color: #9f1239;
+  color: #ff8aa0;
+}
+
+.secundaria,
+.declaro,
+.rotulo {
+  color: #a7b6c9;
+}
+
+.encabezado-tabla {
+  display: none;
+}
+
+.grilla-alumnos {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.fila-alumno {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid #243044;
+}
+
+.celda {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+}
+
+.rotulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.valor {
+  font-weight: 700;
+}
+
+.estado {
+  display: inline-flex;
+  width: fit-content;
+  color: #d4ff24;
+  font-weight: 700;
+}
+
+.declaro {
+  font-size: 0.9rem;
+}
+
+@media (min-width: 40rem) {
+  .encabezado-tabla,
+  .fila-alumno {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .encabezado-tabla {
+    color: #a7b6c9;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .fila-alumno {
+    border-top: 0;
+    padding: 0.35rem 0;
+  }
+
+  .rotulo {
+    display: none;
+  }
 }
